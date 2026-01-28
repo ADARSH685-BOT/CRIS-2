@@ -1,0 +1,110 @@
+<div class="cancellation-form">
+  <h2 class="form-title">Counter Ticket Cancellation/Boarding Point Change</h2>
+  
+  <!-- Initial Form -->
+  <form *ngIf="!showOtpStep" (ngSubmit)="onSubmit()" #form="ngForm">
+    <div class="form-group">
+      <label for="transactionType">Transaction Type:</label>
+      <select 
+        id="transactionType" 
+        name="transactionType" 
+        [(ngModel)]="transactionType"
+        class="form-control">
+        <option value="Cancellation">Cancellation</option>
+        <option value="Boarding Point Change">Boarding Point Change</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="pnrNumber">PNR Number:</label>
+      <input 
+        type="text" 
+        id="pnrNumber" 
+        name="pnrNumber" 
+        [(ngModel)]="pnrNumber"
+        class="form-control"
+        placeholder="Enter PNR Number"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="trainNumber">Train Number:</label>
+      <input 
+        type="text" 
+        id="trainNumber" 
+        name="trainNumber" 
+        [(ngModel)]="trainNumber"
+        class="form-control"
+        placeholder="Enter Train Number"
+        required>
+    </div>
+
+    <div class="form-group">
+      <label for="captcha">Captcha:</label>
+      <div class="captcha-container">
+        <div class="captcha-display">
+          <span class="captcha-code">{{ captchaCode }}</span>
+          <button 
+            type="button" 
+            class="refresh-btn" 
+            (click)="generateCaptcha()"
+            title="Refresh Captcha">
+            🔄
+          </button>
+        </div>
+        <input 
+          type="text" 
+          id="captcha" 
+          name="captcha" 
+          [(ngModel)]="captcha"
+          class="form-control captcha-input"
+          placeholder="Enter Captcha"
+          required>
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label class="checkbox-label">
+        <input 
+          type="checkbox" 
+          name="isProcedureRead" 
+          [(ngModel)]="isProcedureRead"
+          required>
+        <span>I have read cancellation/boarding point change procedure and its rule.</span>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-submit">Submit</button>
+      <button type="button" class="btn btn-reset" (click)="onReset()">Reset</button>
+    </div>
+  </form>
+
+  <!-- OTP Verification Step -->
+  <div *ngIf="showOtpStep" class="otp-step">
+    <div class="otp-header">
+      <h3>OTP Verification</h3>
+      <p class="otp-info">An OTP has been sent to your registered mobile number.</p>
+      <p class="otp-hint">For testing: Enter any 6-digit number</p>
+    </div>
+
+    <div class="form-group">
+      <label for="otp">Enter OTP:</label>
+      <input 
+        type="text" 
+        id="otp" 
+        name="otp" 
+        [(ngModel)]="otp"
+        class="form-control otp-input"
+        placeholder="Enter 6-digit OTP"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        (keypress)="onOtpKeyPress($event)">
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="goBackToForm()">Back</button>
+      <button type="button" class="btn btn-submit" (click)="verifyOtp()">Verify OTP</button>
+    </div>
+  </div>
+</div>

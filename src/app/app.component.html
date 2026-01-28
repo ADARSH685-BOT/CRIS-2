@@ -1,0 +1,281 @@
+<div class="app-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-container">
+        <div class="logo-placeholder irctc-logo">IRCTC</div>
+        <div class="logo-text">
+          <div class="org-name">Indian Railway Catering and Tourism Corporation Limited</div>
+          <div class="org-subtitle">A Government of India Enterprise</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-center" *ngIf="currentView !== 'form'">
+      <h1 class="page-title">Counter Ticket Services</h1>
+    </div>
+    <div class="header-right">
+      <div class="logo-container">
+        <div class="logo-text right-align">
+          <div class="org-name">Centre For Railway Information Systems</div>
+          <div class="org-subtitle">(An organisation of the Ministry of Railways, Govt. of India)</div>
+        </div>
+        <div class="logo-placeholder cris-logo">CRIS</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content - Form View -->
+  <main class="main-content" *ngIf="currentView === 'form'">
+    <div class="three-column-layout">
+      <div class="panel left-panel">
+        <app-cancellation-form (formSubmitted)="onFormSubmit()"></app-cancellation-form>
+      </div>
+      <div class="panel middle-panel">
+        <app-sample-ticket></app-sample-ticket>
+      </div>
+      <div class="panel right-panel">
+        <app-cancellation-procedure></app-cancellation-procedure>
+      </div>
+    </div>
+  </main>
+
+  <!-- Main Content - Ticket Details View -->
+  <main class="main-content" *ngIf="currentView === 'ticketDetails'">
+    <div class="two-column-layout">
+      <div class="panel left-panel ticket-details-panel">
+        <div class="section-header">Ticket Details</div>
+        <div class="ticket-info-grid">
+          <div class="info-row">
+            <span class="label">PNR Number</span>
+            <span class="value">{{ ticketData.pnrNumber }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Journey Date</span>
+            <span class="value">{{ ticketData.journeyDate }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Train Number</span>
+            <span class="value">{{ ticketData.trainNumber }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Train Name</span>
+            <span class="value">{{ ticketData.trainName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">From Station</span>
+            <span class="value">{{ ticketData.fromStation }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">To Station</span>
+            <span class="value">{{ ticketData.toStation }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Quota</span>
+            <span class="value">{{ ticketData.quota }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Journey Class</span>
+            <span class="value">{{ ticketData.journeyClass }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Boarding Station</span>
+            <span class="value">{{ ticketData.boardingStation }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Reservation Upto</span>
+            <span class="value">{{ ticketData.reservationUpto }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Booking Amount</span>
+            <span class="value">{{ ticketData.bookingAmount }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Voucher Amount</span>
+            <span class="value">{{ ticketData.voucherAmount }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">RTC Amount</span>
+            <span class="value">{{ ticketData.rtcAmount }}</span>
+          </div>
+        </div>
+
+        <div class="passenger-section">
+          <div class="section-header">Passenger Details</div>
+          <table class="passenger-table">
+            <thead>
+              <tr>
+                <th>Sl.No</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Booking Status</th>
+                <th>Current Status</th>
+                <th>Select</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let passenger of ticketData.passengers">
+                <td>{{ passenger.slNo }}</td>
+                <td>{{ passenger.name }}</td>
+                <td>{{ passenger.age }}</td>
+                <td>{{ passenger.gender }}</td>
+                <td>{{ passenger.bookingStatus }}</td>
+                <td>{{ passenger.currentStatus }}</td>
+                <td><input type="checkbox" [(ngModel)]="passenger.selected"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-submit" (click)="onTicketSubmit()">Submit</button>
+          <button class="btn btn-back" (click)="onBack()">Back</button>
+        </div>
+      </div>
+
+      <div class="panel right-panel">
+        <app-cancellation-procedure></app-cancellation-procedure>
+      </div>
+    </div>
+  </main>
+
+  <!-- Main Content - Cancellation Completed View -->
+  <main class="main-content" *ngIf="currentView === 'completed'">
+    <div class="two-column-layout">
+      <div class="panel left-panel cancellation-details-panel">
+        <div class="section-header">Cancellation Details</div>
+        
+        <div class="success-message">
+          Ticket has been successfully cancelled. Please deposit the original ticket and collect your refund from journey commencing station or nearby satellite PRS counter within prescribed notified time. Refund amount may change at the time of surrendering of ticket as per cancellation location.
+        </div>
+
+        <div class="ticket-info-grid">
+          <div class="info-row">
+            <span class="label">PNR Number</span>
+            <span class="value">{{ ticketData.pnrNumber }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Journey Date</span>
+            <span class="value">{{ ticketData.journeyDate }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Train Number</span>
+            <span class="value">{{ ticketData.trainNumber }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Train Name</span>
+            <span class="value">{{ ticketData.trainName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">From Station</span>
+            <span class="value">{{ ticketData.fromStation }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">To Station</span>
+            <span class="value">{{ ticketData.toStation }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Quota</span>
+            <span class="value">{{ ticketData.quota }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Journey Class</span>
+            <span class="value">{{ ticketData.journeyClass }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Boarding Station</span>
+            <span class="value">{{ ticketData.boardingStation }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Reservation Upto</span>
+            <span class="value">{{ ticketData.reservationUpto }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Booking Amount</span>
+            <span class="value">{{ ticketData.bookingAmount }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Deducted Amount</span>
+            <span class="value">{{ ticketData.deductedAmount }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Refund Amount</span>
+            <span class="value">{{ ticketData.refundAmount }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">No. of Cancel Passenger</span>
+            <span class="value">{{ ticketData.noOfCancelPassenger }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Voucher Amount</span>
+            <span class="value">{{ ticketData.voucherAmount }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">number of Passenger</span>
+            <span class="value">{{ ticketData.numberOfPassenger }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">RTC Amount</span>
+            <span class="value">{{ ticketData.rtcAmount }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Cancellation Date</span>
+            <span class="value">{{ ticketData.cancellationDate }}</span>
+          </div>
+        </div>
+
+        <div class="passenger-section">
+          <div class="section-header">Passenger Details</div>
+          <table class="passenger-table">
+            <thead>
+              <tr>
+                <th>Sl.No</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Booking Status</th>
+                <th>Current Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let passenger of ticketData.passengers">
+                <td>{{ passenger.slNo }}</td>
+                <td>{{ passenger.name }}</td>
+                <td>{{ passenger.age }}</td>
+                <td>{{ passenger.gender }}</td>
+                <td>{{ passenger.bookingStatus }}</td>
+                <td>{{ passenger.currentStatus }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-print" (click)="onPrintTicket()">Print Ticket</button>
+          <button class="btn btn-back" (click)="onBack()">Back</button>
+        </div>
+      </div>
+
+      <div class="panel right-panel">
+        <app-cancellation-procedure></app-cancellation-procedure>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmation Popup -->
+  <div class="popup-overlay" *ngIf="showConfirmationPopup">
+    <div class="popup-container">
+      <div class="popup-header">
+        <span class="popup-icon">🌐</span>
+        <span>testngetjp.irctc.co.in says</span>
+      </div>
+      <div class="popup-body">
+        Do You Want to Process the Cancellation Request ?
+      </div>
+      <div class="popup-footer">
+        <button class="btn btn-ok" (click)="onConfirmCancel()">OK</button>
+        <button class="btn btn-cancel" (click)="onCancelPopup()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

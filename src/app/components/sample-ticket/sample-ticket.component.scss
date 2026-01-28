@@ -1,0 +1,155 @@
+.sample-ticket {
+  .section-title {
+    color: #1e3c72;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+  }
+
+  .ticket-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+  }
+
+  .ticket-image {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .ticket {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff5d6 100%);
+    border: 3px solid #d4a574;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    font-family: 'Courier New', monospace;
+  }
+
+  .ticket-header {
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed #d4a574;
+    margin-bottom: 15px;
+
+    .ticket-header-text {
+      .hindi-text {
+        font-size: 18px;
+        font-weight: bold;
+        color: #8b4513;
+        margin-bottom: 5px;
+      }
+
+      .english-text {
+        font-size: 16px;
+        font-weight: bold;
+        color: #8b4513;
+        letter-spacing: 2px;
+      }
+    }
+  }
+
+  .ticket-body {
+    position: relative;
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      position: relative;
+
+      .label {
+        font-weight: 600;
+        color: #555;
+        min-width: 120px;
+      }
+
+      .value {
+        color: #333;
+        text-align: right;
+        flex: 1;
+        font-weight: 500;
+      }
+
+      &.pnr-row {
+        margin-bottom: 40px;
+      }
+
+      &.train-row {
+        margin-bottom: 40px;
+      }
+
+      .highlight-yellow {
+        background-color: #ffeb3b;
+        padding: 2px 8px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+
+      .highlight-red {
+        background-color: #ffcdd2;
+        padding: 2px 8px;
+        border-radius: 3px;
+        display: inline-block;
+      }
+    }
+  }
+
+  .annotation-btn {
+    position: absolute;
+    background: #2196f3;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.4);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .arrow {
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    &.pnr-btn {
+      top: 45px;
+      right: 20px;
+
+      .arrow {
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 10px solid #2196f3;
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    &.train-btn {
+      top: 95px;
+      right: 20px;
+
+      .arrow {
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 10px solid #2196f3;
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  }
+}

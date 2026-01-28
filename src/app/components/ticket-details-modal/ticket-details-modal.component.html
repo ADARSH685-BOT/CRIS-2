@@ -1,0 +1,86 @@
+<div class="modal-backdrop" *ngIf="isVisible" (click)="onBackdropClick($event)">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Ticket Details</h2>
+      <button class="close-btn" (click)="onClose()">&times;</button>
+    </div>
+
+    <div class="modal-body" *ngIf="ticketDetails">
+      <div class="ticket-info-card">
+        <div class="info-row">
+          <span class="label">PNR Number:</span>
+          <span class="value">{{ ticketDetails.pnrNumber }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Train Number:</span>
+          <span class="value">{{ ticketDetails.trainNumber }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Train Name:</span>
+          <span class="value">{{ ticketDetails.trainName }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Journey From:</span>
+          <span class="value">{{ ticketDetails.journeyFrom }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Journey To:</span>
+          <span class="value">{{ ticketDetails.journeyTo }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Date:</span>
+          <span class="value">{{ ticketDetails.date }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Class:</span>
+          <span class="value">{{ ticketDetails.class }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Coach/Berth:</span>
+          <span class="value">{{ ticketDetails.coachBerth }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Passengers:</span>
+          <span class="value">{{ ticketDetails.passengers }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Fare:</span>
+          <span class="value">₹{{ ticketDetails.fare }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Scheduled Departure:</span>
+          <span class="value">{{ ticketDetails.scheduledDeparture }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Scheduled Arrival:</span>
+          <span class="value">{{ ticketDetails.scheduledArrival }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Status:</span>
+          <span class="value status-badge" [class.confirmed]="ticketDetails.status === 'Confirmed'"
+                [class.rac]="ticketDetails.status === 'RAC'"
+                [class.waitlist]="ticketDetails.status === 'Waitlist'">
+            {{ ticketDetails.status }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="onClose()">Close</button>
+      <button class="btn btn-primary" (click)="onCancelTicket()">Cancel Ticket</button>
+    </div>
+  </div>
+</div>
